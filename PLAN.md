@@ -1,0 +1,27 @@
+# PLAN — Page Arcade
+
+## What & why
+A revamp of `doc_qa_agent`: learn any doc through a game built only from RAG over that doc, with every line citing its source. A portfolio piece + a forkable template. Full decisions: `brainstorm/page-arcade.md`.
+
+## Theme
+One base palette with two skins: RPG (pixel/parchment) and game show (bold, TV studio lights). Its own palette; see the design rules in `me.md`. Signature interaction: a "Show source" button on every line.
+
+## Sections
+- Indexing: parse (PDF/Markdown/text) → chunk → embed → concept map → pre-generate content
+- Retrieval: hybrid search, reranking, query rewriting, grounding check, corrective RAG
+- Quest/RPG: learning (towns + NPCs) and quiz (bosses)
+- Game show: learning (segments) and quiz (buzzer + final jeopardy)
+- Mastery + saved progress (browser storage)
+- Demo: rules of chess, pre-generated
+
+## Build status
+- [x] Project created; repo cloned; old Python CLI removed
+- [x] Scaffold Vite app (builds; netlify.toml added)
+- [ ] RAG engine
+- [ ] Quest/RPG
+- [ ] Game show
+- [ ] Demo + Netlify deploy
+
+## Open questions
+- Exact palette and fonts (explore with `impeccable`)
+- Renaming the GitHub repo to `page-arcade` (her action, or with her approval)
