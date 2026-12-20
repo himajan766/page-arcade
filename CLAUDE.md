@@ -8,6 +8,7 @@ Vite + React + TypeScript. RAG runs in the browser (transformers.js MiniLM embed
 
 ## Deploy
 Netlify (static). The public demo is pre-generated; live play uses the visitor's own API key.
+Site: page-arcade (https://page-arcade.netlify.app). Deploy: `npx netlify-cli deploy --build --prod`.
 
 ## Conventions
 - Every generated line must cite a chunk ID; no ungrounded content.
