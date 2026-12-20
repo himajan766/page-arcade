@@ -20,7 +20,7 @@ One base palette with two skins: RPG (pixel/parchment) and game show (bold, TV s
 - [x] RAG engine, retrieval part: chunking, MiniLM embeddings, BM25 + vector hybrid (RRF), cross-encoder reranker, PDF parsing; 7/7 tests on the chess doc
 - [x] RAG engine, model part (code + offline tests): query rewriting, corrective retrieval, grounded answers + grounding check, concept map; Haiku 5.5 for checks, Opus 5.5 for writing
 - [ ] Run the live Claude tests (need credentials)
-- [ ] Quest/RPG
+- [x] Quest/RPG: map → towns (learning: NPC scenes, asks, clue cards) → bosses (quiz: HP, hearts, weakest-first, missed questions return) → final boss; "§" seal unrolls the source; progress + mastery in localStorage. Demo pack hand-written (cites real chunks); `generateQuest` written but not yet run live. Final-boss free-text answers not built yet (needs live key)
 - [ ] Game show
 - [ ] Demo + Netlify deploy
 
