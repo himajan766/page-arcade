@@ -17,7 +17,8 @@ One base palette with two skins: RPG (pixel/parchment) and game show (bold, TV s
 ## Build status
 - [x] Project created; repo cloned; old Python CLI removed
 - [x] Scaffold Vite app (builds; netlify.toml added)
-- [ ] RAG engine
+- [x] RAG engine, retrieval part: chunking, MiniLM embeddings, BM25 + vector hybrid (RRF), cross-encoder reranker, PDF parsing; 7/7 tests on the chess doc
+- [ ] RAG engine, model part: query rewriting, grounding check, corrective RAG, concept map
 - [ ] Quest/RPG
 - [ ] Game show
 - [ ] Demo + Netlify deploy
