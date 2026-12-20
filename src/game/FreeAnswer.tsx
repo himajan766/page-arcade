@@ -31,7 +31,7 @@ export function GradeReport({ g, q }: { g: Grade; q: FreeText }) {
       </ul>
       {g.feedback && <p>{g.feedback}</p>}
       <p className="model-answer"><strong>A full answer:</strong> {q.model}</p>
-      <p className="graded-by">{g.by === 'claude' ? 'Graded by Claude against the source.' : 'Checked offline for the key ideas (add an API key for Claude grading).'}</p>
+      <p className="graded-by">{g.by === 'claude' ? 'Graded by Claude against the source.' : 'Checked offline for the key ideas (add an API key on the home screen for Claude grading).'}</p>
     </div>
   );
 }

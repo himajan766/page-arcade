@@ -26,6 +26,7 @@ One base palette with two skins: RPG (pixel/parchment) and game show (bold, TV s
 
 - [x] Lessons reworked into bite-size beats: one idea each, tap-to-reveal, quick checks, interactive chess boards (find-the-moves, step-throughs); deployed
 - [x] Free-text finales: final boss and the show's final round take a written answer. Graded by Claude Haiku against the cited passage when a key is set, by key-idea matching offline (demo)
+- [x] Key field on the home screen for live play: key held in memory only, checked with a free models call; turns on Claude grading. Generating a pack from your own doc is not in the UI yet
 
 ## Open questions
 - Exact palette and fonts (explore with `impeccable`)

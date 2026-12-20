@@ -9,8 +9,20 @@ type Tier = keyof typeof MODELS;
 let client: Anthropic | null = null;
 
 // In the browser the visitor supplies their own key; in Node the SDK reads ANTHROPIC_API_KEY.
+// Kept in memory only: never written to storage, gone on reload.
 export function setApiKey(apiKey: string) {
   client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
+}
+
+export function clearApiKey() {
+  client = null;
+}
+
+// Set the key and check it with a free call (listing models). On failure the key is dropped.
+export async function connectKey(apiKey: string): Promise<void> {
+  setApiKey(apiKey.trim());
+  try { await client!.models.list({ limit: 1 }); }
+  catch (e) { client = null; throw e; }
 }
 
 // True once the visitor has given a key (always true in Node, where the SDK reads the env).

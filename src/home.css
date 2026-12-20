@@ -13,3 +13,13 @@
 .door-quest .door-name { font-family: 'Avara', serif; font-weight: 900; }
 .door-show { background: #141210; color: #f6f1e7; border: 6px dotted #ffcb3d; border-radius: 4px; }
 .door-show .door-name { font-family: 'Banquise', sans-serif; color: #ffcb3d; }
+.key-field { margin-top: 28px; padding: 16px 18px; border: 2px dashed #1b1916; display: flex; flex-direction: column; gap: 10px; }
+.key-field.is-on { border-style: solid; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+.key-field.is-on p { margin: 0; }
+.key-row { display: flex; gap: 10px; align-items: stretch; }
+.key-row input { flex: 1; font: inherit; padding: 10px; border: 2px solid #1b1916; background: #fff; min-width: 0; }
+.key-row .btn { margin: 0; padding: 10px 18px; border: 2px solid #1b1916; background: #1b1916; color: #f4f1ea; font: inherit; cursor: pointer; }
+.key-row .btn:disabled { opacity: 0.5; cursor: default; }
+.key-note { font-size: 0.85rem; opacity: 0.7; margin: 0; }
+.key-field .error { color: #a3261b; margin: 0; }
+.key-field .link { background: none; border: 0; text-decoration: underline; font: inherit; cursor: pointer; color: inherit; }

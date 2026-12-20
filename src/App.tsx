@@ -9,6 +9,7 @@ import { ShowApp } from './show/ShowApp';
 import './quest/quest.css';
 import './show/show.css';
 import './home.css';
+import { KeyField } from './KeyField';
 
 const PACK_ID = 'chess-demo';
 type Style = 'home' | 'quest' | 'show';
@@ -39,6 +40,7 @@ export default function App() {
             <span className="door-desc">Rehearse with the host, then go live against two rivals.</span>
           </button>
         </div>
+        <KeyField />
       </div>
     </main>
   );
