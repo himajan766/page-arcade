@@ -1,13 +1,13 @@
 // Game show: a lobby with learning segments (banter + warm-ups) and the live show (buzzer rounds + final wager).
 import { useState } from 'react';
-import { chessShow } from '../game/demo/chessShow';
 import { scoreAnswer, type Progress } from '../game/progress';
-import type { SourceChunk } from '../game/types';
+import type { SourceChunk, ShowPack } from '../game/types';
 import { SegmentView } from './SegmentView';
 import { Buzzer } from './Buzzer';
 import './show.css';
 
 interface Props {
+  pack: ShowPack;
   sources: Map<string, SourceChunk>;
   progress: Progress;
   setProgress: (fn: (p: Progress) => Progress) => void;
@@ -16,8 +16,7 @@ interface Props {
 
 type Screen = { kind: 'lobby' } | { kind: 'segment'; id: string } | { kind: 'show' };
 
-export function ShowApp({ sources, progress, setProgress, onHome }: Props) {
-  const pack = chessShow;
+export function ShowApp({ pack, sources, progress, setProgress, onHome }: Props) {
   const [screen, setScreen] = useState<Screen>({ kind: 'lobby' });
   const [lastWin, setLastWin] = useState<boolean | null>(null);
   const answer = (concept: string, correct: boolean) => setProgress((p) => scoreAnswer(p, concept, correct));

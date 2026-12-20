@@ -23,3 +23,16 @@
 .key-note { font-size: 0.85rem; opacity: 0.7; margin: 0; }
 .key-field .error { color: #a3261b; margin: 0; }
 .key-field .link { background: none; border: 0; text-decoration: underline; font: inherit; cursor: pointer; color: inherit; }
+.doc-list { display: flex; flex-wrap: wrap; gap: 8px; margin: -16px 0 24px; }
+.doc-chip { display: inline-flex; border: 2px solid #1b1916; }
+.doc-chip button { background: none; border: 0; font: inherit; padding: 6px 10px; cursor: pointer; color: inherit; }
+.doc-chip.is-on { background: #1b1916; color: #f4f1ea; }
+.doc-chip .x { border-left: 2px solid currentColor; padding: 6px 9px; }
+.door:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.door-note { font-size: 0.85rem; opacity: 0.8; font-style: italic; }
+.busy { padding: 40px 22px; border: 3px solid #1b1916; font-size: 1.1rem; }
+.busy::before { content: '◐ '; display: inline-block; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.home-error { color: #a3261b; margin: 14px 0 0; }
+.upload { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; padding: 16px 18px; border: 2px solid #1b1916; cursor: pointer; }
+.upload input { font: inherit; }

@@ -2,8 +2,9 @@
 import { useState } from 'react';
 import { connectKey, clearApiKey, hasKey } from './rag/llm';
 
-export function KeyField() {
-  const [connected, setConnected] = useState(hasKey());
+export function KeyField({ onChange }: { onChange?: (on: boolean) => void }) {
+  const [connected, setOn] = useState(hasKey());
+  const setConnected = (on: boolean) => { setOn(on); onChange?.(on); };
   const [key, setKey] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -20,14 +21,14 @@ export function KeyField() {
 
   if (connected) return (
     <div className="key-field is-on">
-      <p><strong>Live play is on.</strong> Written answers are graded by Claude against the source.</p>
+      <p><strong>Live play is on.</strong> Upload a doc below; written answers are graded by Claude.</p>
       <button className="link" onClick={() => { clearApiKey(); setConnected(false); }}>Forget key</button>
     </div>
   );
 
   return (
     <form className="key-field" onSubmit={connect}>
-      <label htmlFor="api-key"><strong>Live play</strong> · add your Anthropic API key to have Claude grade your written answers.</label>
+      <label htmlFor="api-key"><strong>Live play</strong> · add your Anthropic API key to play your own docs and have Claude grade written answers.</label>
       <div className="key-row">
         <input id="api-key" type="password" autoComplete="off" spellCheck={false} placeholder="sk-ant-…" value={key} onChange={(e) => setKey(e.target.value)} disabled={busy} />
         <button className="btn" disabled={busy || !key.trim()}>{busy ? 'Checking…' : 'Connect'}</button>

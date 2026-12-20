@@ -1,8 +1,7 @@
 // Quest/RPG: a map of towns. Learn in each town (clue cards), then beat its boss (quiz) to unlock the next.
 import { useState } from 'react';
-import { chessQuest } from '../game/demo/chessQuest';
 import { scoreAnswer, type Progress } from '../game/progress';
-import type { SourceChunk } from '../game/types';
+import type { SourceChunk, QuestPack } from '../game/types';
 import { Town } from './Town';
 import { Boss } from './Boss';
 import './quest.css';
@@ -10,14 +9,14 @@ import './quest.css';
 type Screen = { kind: 'map' } | { kind: 'town'; id: string } | { kind: 'boss'; id: string };
 
 interface Props {
+  pack: QuestPack;
   sources: Map<string, SourceChunk>;
   progress: Progress;
   setProgress: (fn: (p: Progress) => Progress) => void;
   onHome: () => void;
 }
 
-export function QuestApp({ sources, progress, setProgress, onHome }: Props) {
-  const pack = chessQuest;
+export function QuestApp({ pack, sources, progress, setProgress, onHome }: Props) {
   const [screen, setScreen] = useState<Screen>({ kind: 'map' });
   const update = (p: Progress) => setProgress(() => p);
   const beaten = (id: string) => progress.bossesBeaten.includes(id);
