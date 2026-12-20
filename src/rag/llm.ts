@@ -13,6 +13,9 @@ export function setApiKey(apiKey: string) {
   client = new Anthropic({ apiKey, dangerouslyAllowBrowser: true });
 }
 
+// True once the visitor has given a key (always true in Node, where the SDK reads the env).
+export const hasKey = () => client !== null || typeof window === 'undefined';
+
 function getClient(): Anthropic {
   return (client ??= new Anthropic());
 }

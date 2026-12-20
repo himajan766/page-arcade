@@ -31,3 +31,11 @@ button:disabled { cursor: not-allowed; }
 .step-dots { display: flex; gap: 6px; margin: 10px 0 0; }
 .step-dots span { width: 10px; height: 10px; }
 @media (prefers-reduced-motion: reduce) { .beat, .cell { animation: none !important; } }
+
+/* Free-text finales */
+.free-answer { display: flex; flex-direction: column; gap: 10px; }
+.free-answer textarea { font: inherit; padding: 10px; border: 2px solid currentColor; background: transparent; color: inherit; resize: vertical; }
+.grade-report ul { list-style: none; padding: 0; margin: 8px 0; }
+.grade-report .is-hit { opacity: 1; }
+.grade-report .is-miss { opacity: 0.6; }
+.grade-report .graded-by { font-size: 0.85em; opacity: 0.7; }

@@ -87,6 +87,16 @@ export const chessShow: ShowPack = {
   ],
   final: {
     category: 'Endgames',
-    question: { id: 'fin', concept: 'draws', prompt: 'How many consecutive moves by each side, with no pawn move or capture, end the game in a draw?', choices: ['Twenty', 'Thirty', 'Fifty', 'One hundred'], answer: 2, cites: ['s5.c0'] },
+    question: {
+      id: 'fin', concept: 'draws', cites: ['s5.c0'], need: 2,
+      prompt: 'Besides stalemate, name two ways a game of chess can end in a draw.',
+      ideas: [
+        { label: 'Both players agree', any: ['agree', 'agreement', 'agreed', 'offer'] },
+        { label: 'Same position three times', any: ['three times', '3 times', 'threefold', 'repetition', 'repeated', 'repeat'] },
+        { label: 'Fifty moves with no pawn move or capture', any: ['fifty', '50'] },
+        { label: 'Not enough pieces to checkmate', any: ['enough pieces', 'insufficient', 'king against king', 'king vs king', 'only kings', 'just kings', 'two kings'] },
+      ],
+      model: 'By agreement; when the same position repeats three times; after fifty moves each with no pawn move or capture; or when neither side has enough pieces to checkmate (like king against king).',
+    },
   },
 };

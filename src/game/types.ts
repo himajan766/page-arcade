@@ -32,10 +32,23 @@ export interface Question {
   cites: string[];
 }
 
+// Free-text question, graded against the cited passage. `ideas` are the key points; each lists words that count as
+// naming it (used offline, when there's no API key). Passing needs `need` ideas (default: all).
+export interface FreeText {
+  id: string;
+  concept: string;
+  prompt: string;
+  ideas: { label: string; any: string[] }[];
+  need?: number;
+  model: string;       // a model answer, shown after grading
+  cites: string[];
+}
+
 export interface Boss {
   name: string;
   taunt: string;
   questions: Question[];
+  finale?: FreeText;   // a written finishing blow after the last multiple-choice hit
 }
 
 export interface Town {
@@ -83,5 +96,5 @@ export interface ShowPack {
   rivals: Contestant[];   // the two co-contestants
   segments: Segment[];
   rounds: { name: string; questions: Question[] }[];
-  final: { category: string; question: Question };
+  final: { category: string; question: FreeText };
 }

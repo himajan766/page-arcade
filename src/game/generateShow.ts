@@ -4,7 +4,7 @@
 import { z } from 'zod';
 import { ask } from '../rag/llm';
 import { buildConceptMap, learningOrder } from '../rag/grounded';
-import { groundBeats } from './generateQuest';
+import { groundBeats, FreeTextZ, validFreeText } from './generateQuest';
 import type { DocIndex, Hit } from '../rag/index';
 import type { ShowPack, Question, Segment, Beat } from './types';
 
@@ -26,7 +26,7 @@ const ShowZ = z.object({
     warmup: QuestionZ,
   })),
   rounds: z.array(z.object({ name: z.string(), questions: z.array(QuestionZ) })),
-  final: z.object({ category: z.string(), question: QuestionZ }),
+  final: z.object({ category: z.string(), question: FreeTextZ }),
 });
 
 const SYSTEM = `You write a TV quiz show that teaches a document. Use ONLY the passages given.
@@ -37,7 +37,7 @@ Cast: host ${HOST}; contestants ${RIVALS[0].name} (${RIVALS[0].vibe}) and ${RIVA
   (kind "say", guess=true, no cites), and the very next beat must correct it with cites.
   End each segment with a warm-up multiple-choice question.
 - Two rounds of 5 multiple-choice questions (round 2 harder), 4 choices, answer = index of the correct one, with cites.
-- One final question for wagering, on the trickiest detail.
+- One final WRITTEN question for wagering, on the trickiest detail: 2-4 key ideas (label + words/phrases a correct answer would use), need = how many ideas pass, a model answer, cites.
 - Never state a fact the cited passages do not support.`;
 
 export async function generateShow(idx: DocIndex, docTitle: string): Promise<ShowPack> {
@@ -65,10 +65,11 @@ export async function generateShow(idx: DocIndex, docTitle: string): Promise<Sho
     segments.push({ id: `seg${i}`, concept: seg.concept, title: seg.title, beats, warmup: { ...seg.warmup, id: `w${i}` } });
   }
 
+  if (!validFreeText(s.final.question, ids)) throw new Error('Final question failed validation');
   const withId = (q: z.infer<typeof QuestionZ>, id: string): Question => ({ ...q, id });
   return {
     title: s.title, docTitle, host: HOST, rivals: RIVALS, segments,
     rounds: s.rounds.map((r, ri) => ({ name: r.name, questions: r.questions.filter(validQ).map((q, qi) => withId(q, `r${ri}q${qi}`)) })),
-    final: { category: s.final.category, question: withId(s.final.question, 'final') },
+    final: { category: s.final.category, question: { ...s.final.question, id: 'final' } },
   };
 }

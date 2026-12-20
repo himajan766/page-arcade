@@ -23,6 +23,15 @@ export async function groundBeats(raw: RawBeat[], hits: Hit[], speaker?: (b: Raw
 }
 
 const MAX_TOWNS = 6;
+
+// A written question for boss finales and the show's final round.
+export const FreeTextZ = z.object({
+  concept: z.string(), prompt: z.string(),
+  ideas: z.array(z.object({ label: z.string(), any: z.array(z.string()) })),
+  need: z.number(), model: z.string(), cites: z.array(z.string()),
+});
+export const validFreeText = (q: z.infer<typeof FreeTextZ>, ids: Set<string>) =>
+  q.ideas.length > 0 && q.need >= 1 && q.need <= q.ideas.length && q.cites.length > 0 && q.cites.every((c) => ids.has(c));
 // Generic beats only; visual beats (like the chess board) are doc-specific and hand-authored.
 const BeatZ = z.object({
   kind: z.enum(['say', 'reveal', 'check']),
@@ -89,6 +98,16 @@ export async function generateQuest(idx: DocIndex, docTitle: string): Promise<Qu
   const groups = groupIntoTowns(learningOrder(await buildConceptMap(idx)));
   const towns = await Promise.all(groups.map((g, i) => writeTown(idx, g, i)));
   // Final boss: two questions from each town's pool.
-  const finalBoss: Boss = { name: 'The Final Examiner', taunt: 'All of it, at once.', questions: towns.flatMap((t) => t.boss.questions.slice(0, 2)) };
+  // Finale: one written question on the trickiest concept, grounding-checked via its model answer.
+  const ids = new Set(idx.chunks.map((c) => c.id));
+  const hits: Hit[] = idx.chunks.map((chunk) => ({ chunk, parent: idx.parents.find((p) => p.id === chunk.parentId)!, score: 1 }));
+  const f = await ask('strong', FreeTextZ,
+    'Write one written exam question that tests the trickiest idea in these passages. Give 2-4 key ideas (label + words/phrases a correct answer would use), need = how many ideas pass, a one-sentence model answer, and the passage IDs it rests on. Use ONLY the passages.',
+    idx.chunks.map((c) => `[${c.id}] ${c.text}`).join('\n\n'));
+  const fOk = validFreeText(f, ids) && (await checkGrounding([{ text: f.model, cites: f.cites }], hits))[0];
+  const finalBoss: Boss = {
+    name: 'The Final Examiner', taunt: 'All of it, at once.', questions: towns.flatMap((t) => t.boss.questions.slice(0, 2)),
+    ...(fOk ? { finale: { ...f, id: 'finale' } } : {}),
+  };
   return { title: `The Realm of ${docTitle}`, docTitle, towns, finalBoss };
 }

@@ -134,6 +134,15 @@ export const chessQuest: QuestPack = {
   ],
   finalBoss: {
     name: 'The Grandmaster of Fog', taunt: 'Everything you learned, all at once.',
+    finale: {
+      id: 'ff', concept: 'castling', cites: ['s3.c0'],
+      prompt: 'Explain how castling works: what do the king and the rook each do?',
+      ideas: [
+        { label: 'The king moves two squares toward the rook', any: ['two squares', '2 squares', 'two spaces', '2 spaces'] },
+        { label: 'The rook jumps to the square the king crossed', any: ['crossed', 'jumps over', 'jump over', 'hops over', 'other side of the king', 'next to the king', 'beside the king'] },
+      ],
+      model: 'The king moves two squares towards a rook, and that rook jumps over to the square the king just crossed.',
+    },
     questions: [
       { id: 'f1', concept: 'pawns', prompt: 'How far may a pawn go on its first move?', choices: ['One square only', 'Up to two squares', 'Any distance', 'One square diagonally'], answer: 1, cites: ['s1.c2'] },
       { id: 'f2', concept: 'castling', prompt: 'In castling, where does the rook land?', choices: ['In the corner', 'On the square the king crossed', 'Next to the queen', 'Anywhere empty'], answer: 1, cites: ['s3.c0'] },

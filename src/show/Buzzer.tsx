@@ -1,7 +1,9 @@
 // Quiz mode: buzzer rounds against two AI rivals, then Final Jeopardy-style wagering.
 // Weak spots weigh heavier: questions on your shakiest concepts come first and are worth double ("Hot topic").
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { ShowPack, Question, SourceChunk } from '../game/types';
+import type { ShowPack, SourceChunk } from '../game/types';
+import { FreeAnswer, GradeReport } from '../game/FreeAnswer';
+import type { Grade } from '../game/grade';
 import { byWeakness, type Progress } from '../game/progress';
 import { Sourced } from '../quest/Source';
 
@@ -34,7 +36,7 @@ export function Buzzer({ pack, progress, sources, onAnswer, onExit }: Props) {
   const [qi, setQi] = useState(0);
   const [scores, setScores] = useState([0, 0, 0]); // you, rival 0, rival 1
   const [phase, setPhase] = useState<Phase>({ kind: 'ask' });
-  const [final, setFinal] = useState<null | { wager: number | null; pick: number | null }>(null);
+  const [final, setFinal] = useState<null | { wager: number | null; grade: Grade | null }>(null);
   const timers = useRef<number[]>([]);
 
   const item = plan[round]?.qs[qi];
@@ -79,7 +81,7 @@ export function Buzzer({ pack, progress, sources, onAnswer, onExit }: Props) {
   const next = () => {
     if (qi + 1 < plan[round].qs.length) setQi(qi + 1);
     else if (round + 1 < plan.length) { setRound(round + 1); setQi(0); }
-    else setFinal({ wager: null, pick: null });
+    else setFinal({ wager: null, grade: null });
     setPhase({ kind: 'ask' });
   };
 
@@ -97,7 +99,7 @@ export function Buzzer({ pack, progress, sources, onAnswer, onExit }: Props) {
 
   // ---------- Final round ----------
   if (final) {
-    const q: Question = pack.final.question;
+    const q = pack.final.question;
     const max = Math.max(0, scores[0]);
     if (final.wager === null) {
       return (
@@ -107,40 +109,35 @@ export function Buzzer({ pack, progress, sources, onAnswer, onExit }: Props) {
           <p className="prompt">How much do you wager? (0–{max})</p>
           <div className="wagers">
             {[0, Math.round(max / 2), max].filter((v, i, a) => a.indexOf(v) === i).map((v) => (
-              <button key={v} className="btn" onClick={() => setFinal({ wager: v, pick: null })}>{v === max && max > 0 ? `All in: ${v}` : v}</button>
+              <button key={v} className="btn" onClick={() => setFinal({ wager: v, grade: null })}>{v === max && max > 0 ? `All in: ${v}` : v}</button>
             ))}
           </div>
         </section>
       );
     }
-    const done = final.pick !== null;
-    const right = final.pick === q.answer;
-    const won = done && scores[0] > Math.max(scores[1], scores[2]);
+    const g = final.grade;
+    const right = !!g?.ok;
+    const won = !!g && scores[0] > Math.max(scores[1], scores[2]);
     // Locking in settles everyone: you by your wager, rivals go all-in and answer at their accuracy.
-    const lockIn = (k: number) => {
+    const lockIn = (g: Grade) => {
       const w = final.wager ?? 0;
-      onAnswer(q.concept, k === q.answer);
+      onAnswer(q.concept, g.ok);
       setScores((sc) => sc.map((v, i) => {
-        if (i === 0) return v + (k === q.answer ? w : -w);
+        if (i === 0) return v + (g.ok ? w : -w);
         const stake = Math.max(0, v);
         return v + (Math.random() < pack.rivals[i - 1].accuracy ? stake : -stake);
       }));
-      setFinal({ ...final, pick: k });
+      setFinal({ ...final, grade: g });
     };
     return (
       <section className="buzzer">
         {podiums}
         <p className="round-name">Final Round · {pack.final.category} · wager {final.wager}</p>
         <p className="prompt">{q.prompt}</p>
-        <div className="choices">
-          {q.choices.map((c, k) => (
-            <button key={k} disabled={done} onClick={() => lockIn(k)}
-              className={`choice ${done && k === q.answer ? 'is-right' : ''} ${final.pick === k && !right ? 'is-wrong' : ''}`}>{c}</button>
-          ))}
-        </div>
-        {done && (
+        {!g ? <FreeAnswer q={q} sources={sources} onGraded={lockIn} cta="Lock it in" /> : (
           <div className="verdict">
             <Sourced text={right ? `Correct! You finish on ${scores[0]}.` : `Not this time. You finish on ${scores[0]}.`} cites={q.cites} sources={sources} startOpen={!right} />
+            <GradeReport g={g} q={q} />
             <p className="outcome">{won ? '🏆 Tonight\u2019s champion: you!' : `Tonight\u2019s champion: ${pack.rivals[scores[1] >= scores[2] ? 0 : 1].name}.`}</p>
             <button className="btn" onClick={() => onExit(won)}>Back to the lobby</button>
           </div>

@@ -3,6 +3,8 @@ import { useState } from 'react';
 import type { Boss as BossT, SourceChunk } from '../game/types';
 import { byWeakness, type Progress } from '../game/progress';
 import { Sourced } from './Source';
+import { FreeAnswer, GradeReport } from '../game/FreeAnswer';
+import type { Grade } from '../game/grade';
 
 const HEARTS = 3;
 
@@ -24,8 +26,12 @@ export function Boss({ boss, progress, sources, onAnswer, onWin, onLeave }: Prop
   const [picked, setPicked] = useState<number | null>(null);
   const [hit, setHit] = useState(0); // bumps to replay the hit animation
 
+  const [fg, setFg] = useState<Grade | null>(null); // the finale's latest grade
+
   const q = questions[i];
-  const won = hp === 0;
+  const finale = boss.finale;
+  const inFinale = hp === 0 && !!finale && !fg?.ok;
+  const won = hp === 0 && !inFinale;
   const lost = hearts === 0;
 
   const pick = (c: number) => {
@@ -34,6 +40,12 @@ export function Boss({ boss, progress, sources, onAnswer, onWin, onLeave }: Prop
     const right = c === q.answer;
     onAnswer(q.concept, right);
     if (right) { setHp(hp - 1); setHit(hit + 1); } else setHearts(hearts - 1);
+  };
+
+  const graded = (g: Grade) => {
+    setFg(g);
+    onAnswer(finale!.concept, g.ok);
+    if (g.ok) setHit(hit + 1); else setHearts(hearts - 1);
   };
 
   const next = () => {
@@ -59,7 +71,25 @@ export function Boss({ boss, progress, sources, onAnswer, onWin, onLeave }: Prop
       {won ? (
         <div className="result win">
           <p>{boss.name} falls!</p>
+          {fg && finale && <GradeReport g={fg} q={finale} />}
           <button className="btn" onClick={onWin}>Claim victory</button>
+        </div>
+      ) : inFinale && finale ? (
+        <div className="question finale">
+          <p className="verdict-head">{boss.name} staggers. Finish it in your own words!</p>
+          <p className="prompt">{finale.prompt}</p>
+          {fg ? (
+            <div className="verdict">
+              <p className="verdict-head">Not quite: the blow glances off.</p>
+              <GradeReport g={fg} q={finale} />
+              <Sourced text="Here’s what the doc says:" cites={finale.cites} sources={sources} startOpen />
+              {hearts > 0
+                ? <button className="btn" onClick={() => setFg(null)}>Try again</button>
+                : <><p>You’re out of hearts. Review the clue cards and try again.</p><button className="btn" onClick={onLeave}>Back to town</button></>}
+            </div>
+          ) : (
+            <FreeAnswer q={finale} sources={sources} onGraded={graded} cta="Strike ⚔" />
+          )}
         </div>
       ) : lost && picked === null ? (
         <div className="result lose">
