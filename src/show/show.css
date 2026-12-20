@@ -80,7 +80,7 @@
 .skin-show .scroll { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms ease-out; }
 .skin-show .scroll.is-open { grid-template-rows: 1fr; }
 .skin-show .scroll-inner { overflow: hidden; }
-.skin-show .scroll blockquote { margin: 4px 0 12px; padding: 10px 14px; background: var(--stage); color: var(--cue); border-left: 4px solid var(--bulb); border-radius: 6px; font-size: 0.92rem; line-height: 1.5; }
+.skin-show .scroll blockquote { margin: 4px 0 12px; padding: 10px 14px; background: var(--stage); color: var(--cue); border: 2px dashed var(--bulb); border-radius: 10px; font-size: 0.92rem; line-height: 1.5; }
 .skin-show .scroll cite { display: block; font-style: normal; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.7rem; color: var(--bulb); margin-bottom: 4px; }
 
 /* ---------- Choices ---------- */
