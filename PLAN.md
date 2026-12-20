@@ -21,7 +21,7 @@ One base palette with two skins: RPG (pixel/parchment) and game show (bold, TV s
 - [x] RAG engine, model part (code + offline tests): query rewriting, corrective retrieval, grounded answers + grounding check, concept map; Haiku 5.5 for checks, Opus 5.5 for writing
 - [ ] Run the live Claude tests (need credentials)
 - [x] Quest/RPG: map → towns (learning: NPC scenes, asks, clue cards) → bosses (quiz: HP, hearts, weakest-first, missed questions return) → final boss; "§" seal unrolls the source; progress + mastery in localStorage. Demo pack hand-written (cites real chunks); `generateQuest` written but not yet run live. Final-boss free-text answers not built yet (needs live key)
-- [ ] Game show
+- [x] Game show: lobby → rehearsal segments (host + 2 rivals banter, warm-up question) → live show (2 buzzer rounds vs AI rivals, 10s clock, steals, weak topics first and worth double) → final wager. Home screen picks the style; mastery shared across styles. Demo pack hand-written; `generateShow` written but not yet run live
 - [ ] Demo + Netlify deploy
 
 ## Open questions

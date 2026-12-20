@@ -1,24 +1,25 @@
 // Quest/RPG: a map of towns. Learn in each town (clue cards), then beat its boss (quiz) to unlock the next.
-import { useMemo, useState } from 'react';
-import chessMd from '../../docs/rules-of-chess.md?raw';
-import { chunkMarkdown } from '../rag/chunk';
+import { useState } from 'react';
 import { chessQuest } from '../game/demo/chessQuest';
-import { load, save, scoreAnswer, type Progress } from '../game/progress';
+import { scoreAnswer, type Progress } from '../game/progress';
 import type { SourceChunk } from '../game/types';
 import { Town } from './Town';
 import { Boss } from './Boss';
 import './quest.css';
 
-const PACK_ID = 'chess-demo';
 type Screen = { kind: 'map' } | { kind: 'town'; id: string } | { kind: 'boss'; id: string };
 
-export function QuestApp() {
-  const pack = chessQuest;
-  const sources = useMemo(() => new Map<string, SourceChunk>(chunkMarkdown(chessMd).chunks.map((c) => [c.id, c])), []);
-  const [progress, setProgress] = useState<Progress>(() => load(PACK_ID));
-  const [screen, setScreen] = useState<Screen>({ kind: 'map' });
+interface Props {
+  sources: Map<string, SourceChunk>;
+  progress: Progress;
+  setProgress: (fn: (p: Progress) => Progress) => void;
+  onHome: () => void;
+}
 
-  const update = (p: Progress) => { setProgress(p); save(PACK_ID, p); };
+export function QuestApp({ sources, progress, setProgress, onHome }: Props) {
+  const pack = chessQuest;
+  const [screen, setScreen] = useState<Screen>({ kind: 'map' });
+  const update = (p: Progress) => setProgress(() => p);
   const beaten = (id: string) => progress.bossesBeaten.includes(id);
   const unlocked = (i: number) => i === 0 || beaten(pack.towns[i - 1].id);
   const allBeaten = pack.towns.every((t) => beaten(t.id));
@@ -46,7 +47,7 @@ export function QuestApp() {
         boss={boss}
         progress={progress}
         sources={sources}
-        onAnswer={(concept, correct) => setProgress((p) => { const n = scoreAnswer(p, concept, correct); save(PACK_ID, n); return n; })}
+        onAnswer={(concept, correct) => setProgress((p) => scoreAnswer(p, concept, correct))}
         onWin={() => { update({ ...progress, bossesBeaten: [...new Set([...progress.bossesBeaten, screen.id])] }); setScreen({ kind: 'map' }); }}
         onLeave={() => setScreen(screen.id === 'final' ? { kind: 'map' } : { kind: 'town', id: screen.id })}
       />
@@ -55,6 +56,7 @@ export function QuestApp() {
 
   return (
     <section className="map">
+      <button className="link" onClick={onHome}>← Pick a style</button>
       <header className="map-head">
         <p className="eyebrow">A quest through · {pack.docTitle}</p>
         <h1>{pack.title}</h1>

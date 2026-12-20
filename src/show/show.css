@@ -1,0 +1,119 @@
+/* Game show skin: a dark studio stage, marquee-bulb yellow, signal red, cue-card white, and a cyan "correct" light.
+   Loud type, bulb borders, a draining clock. No gradients, no purple. */
+@font-face { font-family: 'Banquise'; src: url('/fonts/banquise-regular.woff') format('woff'); font-display: swap; }
+@font-face { font-family: 'Lunchtype'; src: url('/fonts/lunchtype-medium.woff') format('woff'); font-display: swap; }
+
+.skin-show {
+  --stage: #141210;
+  --stage-2: #24201b;
+  --bulb: #ffcb3d;
+  --signal: #ec4128;
+  --cue: #f6f1e7;
+  --cyan: #33c7c1;
+  background: var(--stage);
+  color: var(--cue);
+  font-family: 'Lunchtype', system-ui, sans-serif;
+}
+.skin-show h1, .skin-show h2, .skin-show .prompt { font-family: 'Banquise', sans-serif; font-weight: 400; margin: 0; }
+.skin-show :focus-visible { outline: 3px solid var(--bulb); outline-offset: 3px; }
+
+.skin-show .btn {
+  background: var(--bulb); color: var(--stage); border: 0; padding: 12px 22px; margin-top: 20px;
+  font-family: 'Banquise', sans-serif; font-size: 1.1rem; letter-spacing: 0.04em; border-radius: 999px;
+  transition: transform 120ms cubic-bezier(.3,1.6,.5,1);
+}
+.skin-show .btn:hover { transform: scale(1.06) rotate(-1deg); }
+.skin-show .btn:active { transform: scale(0.96); }
+.skin-show .link { background: none; border: 0; padding: 0; color: var(--bulb); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Lobby ---------- */
+.marquee {
+  margin: 18px 0 36px; padding: 28px 24px 24px; text-align: center; background: var(--stage-2);
+  border: 6px dotted var(--bulb); /* the bulbs */
+  animation: bulbs 1.2s steps(2) infinite;
+}
+@keyframes bulbs { 50% { border-color: #b88f22; } }
+.skin-show .eyebrow { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.78rem; color: var(--bulb); margin: 0 0 10px; }
+.marquee h1 { font-size: clamp(2.8rem, 9vw, 5rem); line-height: 0.95; color: var(--cue); text-shadow: 4px 4px 0 var(--signal); }
+.host-line { margin: 12px 0 0; opacity: 0.8; }
+
+.lobby-h { font-size: 1.6rem; margin: 28px 0 12px !important; display: flex; align-items: baseline; gap: 12px; }
+.lobby-h span { font-family: 'Lunchtype', sans-serif; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--bulb); }
+.segments { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.segments button {
+  width: 100%; display: flex; gap: 12px; align-items: center; text-align: left; padding: 14px;
+  background: var(--stage-2); border: 2px solid #3a342c; border-radius: 10px; transition: border-color 120ms, transform 120ms;
+}
+.segments button:hover { border-color: var(--bulb); transform: translateY(-2px); }
+.segments button.is-done { border-color: var(--cyan); }
+.segments button.is-done .seg-num { background: var(--cyan); }
+.seg-num { font-family: 'Banquise', sans-serif; background: var(--signal); color: var(--stage); border-radius: 6px; padding: 4px 8px; }
+.seg-title { font-size: 1.05rem; }
+.lobby-note { opacity: 0.85; line-height: 1.5; max-width: 52ch; }
+.last { color: var(--bulb); }
+.go-live { background: var(--signal) !important; color: var(--cue) !important; font-size: 1.4rem !important; padding: 16px 32px !important; }
+
+/* ---------- Segment (learning) ---------- */
+.on-air { color: var(--signal); font-family: 'Banquise', sans-serif; letter-spacing: 0.1em; margin: 18px 0 4px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.3; } }
+.segment h2 { font-size: clamp(2rem, 6vw, 3rem); margin-bottom: 20px; }
+.banter { display: flex; flex-direction: column; gap: 12px; }
+.bubble {
+  max-width: 82%; align-self: flex-end; background: var(--cue); color: var(--stage); padding: 12px 16px 4px;
+  border-radius: 16px 16px 4px 16px; animation: pop 260ms cubic-bezier(.3,1.6,.5,1) both;
+}
+.bubble.is-host { align-self: flex-start; background: var(--bulb); border-radius: 16px 16px 16px 4px; }
+.bubble.is-guess { background: var(--stage-2); color: var(--cue); border: 2px dashed #6b6155; }
+.bubble.is-guess .nameplate::after { content: ' · guessing'; opacity: 0.6; }
+@keyframes pop { from { transform: scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
+.nameplate { display: block; font-family: 'Banquise', sans-serif; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
+.bubble p, .skin-show .sourced p { margin: 0 0 8px; line-height: 1.5; font-size: 1.05rem; }
+.warmup { margin-top: 26px; }
+.tag { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; color: var(--bulb); margin: 0 0 6px; }
+
+/* ---------- Shared: source seal + scroll in this skin ---------- */
+.skin-show .seal {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; margin-left: 8px; vertical-align: 2px;
+  border-radius: 50%; border: 2px solid currentColor; background: transparent; font-size: 0.8rem;
+}
+.skin-show .seal.is-open { background: var(--signal); color: var(--cue); border-color: var(--signal); }
+.skin-show .scroll { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms ease-out; }
+.skin-show .scroll.is-open { grid-template-rows: 1fr; }
+.skin-show .scroll-inner { overflow: hidden; }
+.skin-show .scroll blockquote { margin: 4px 0 12px; padding: 10px 14px; background: var(--stage); color: var(--cue); border-left: 4px solid var(--bulb); border-radius: 6px; font-size: 0.92rem; line-height: 1.5; }
+.skin-show .scroll cite { display: block; font-style: normal; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.7rem; color: var(--bulb); margin-bottom: 4px; }
+
+/* ---------- Choices ---------- */
+.skin-show .prompt { font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.15; margin: 10px 0 18px; }
+.skin-show .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .skin-show .choices { grid-template-columns: 1fr; } }
+.skin-show .choice {
+  text-align: left; padding: 14px 16px; background: var(--stage-2); border: 2px solid #3a342c; border-radius: 10px;
+  font-size: 1.05rem; transition: transform 120ms, border-color 120ms;
+}
+.skin-show .choice:hover:not(:disabled) { border-color: var(--bulb); transform: translateY(-2px); }
+.skin-show .choice.is-right { background: var(--cyan); color: var(--stage); border-color: var(--cyan); }
+.skin-show .choice.is-wrong { background: var(--signal); border-color: var(--signal); text-decoration: line-through; }
+.skin-show .choice:disabled:not(.is-right):not(.is-wrong) { opacity: 0.45; }
+.skin-show .verdict { margin-top: 18px; }
+
+/* ---------- Buzzer rounds ---------- */
+.podiums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 6px 0 22px; }
+.podium { background: var(--stage-2); border-top: 6px solid #3a342c; padding: 10px 12px; text-align: center; transition: border-color 120ms, transform 160ms; }
+.podium.is-you { border-top-color: var(--bulb); }
+.podium.is-buzzed { border-top-color: var(--signal); transform: translateY(-6px); background: #3a1d17; }
+.podium-name { display: block; font-family: 'Banquise', sans-serif; font-size: 1rem; }
+.podium-score { display: block; font-family: 'Banquise', sans-serif; font-size: 2rem; color: var(--bulb); }
+.podium-vibe { display: block; font-size: 0.72rem; opacity: 0.6; }
+.round-name { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: var(--bulb); margin: 0; }
+.hot { background: var(--signal); color: var(--cue); padding: 2px 8px; border-radius: 999px; margin-left: 6px; letter-spacing: 0.08em; }
+.clock { height: 8px; background: var(--bulb); margin: 10px 0 0; transform-origin: left; animation: drain linear forwards; }
+@keyframes drain { to { transform: scaleX(0); background: var(--signal); } }
+.callout { font-family: 'Banquise', sans-serif; color: var(--signal); font-size: 1.2rem; margin: 0 0 12px; animation: pop 260ms both; }
+.wagers { display: flex; gap: 12px; flex-wrap: wrap; }
+.outcome { font-family: 'Banquise', sans-serif; font-size: 1.6rem; color: var(--bulb); margin: 18px 0 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skin-show *, .skin-show *::before, .skin-show *::after, .skin-show .marquee { animation: none !important; transition: none !important; }
+  .skin-show .clock { animation: drain linear forwards !important; } /* the clock is information, keep it */
+}
