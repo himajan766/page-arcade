@@ -22,7 +22,7 @@ One base palette with two skins: RPG (pixel/parchment) and game show (bold, TV s
 - [ ] Run the live Claude tests (need credentials)
 - [x] Quest/RPG: map → towns (learning: NPC scenes, asks, clue cards) → bosses (quiz: HP, hearts, weakest-first, missed questions return) → final boss; "§" seal unrolls the source; progress + mastery in localStorage. Demo pack hand-written (cites real chunks); `generateQuest` written but not yet run live. Final-boss free-text answers not built yet (needs live key)
 - [x] Game show: lobby → rehearsal segments (host + 2 rivals banter, warm-up question) → live show (2 buzzer rounds vs AI rivals, 10s clock, steals, weak topics first and worth double) → final wager. Home screen picks the style; mastery shared across styles. Demo pack hand-written; `generateShow` written but not yet run live
-- [ ] Demo + Netlify deploy
+- [x] Demo deployed: https://page-arcade.netlify.app (manual CLI deploy, not auto-deploy from git)
 
 ## Open questions
 - Exact palette and fonts (explore with `impeccable`)
