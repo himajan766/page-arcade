@@ -133,3 +133,23 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Lessons in the quest skin ---------- */
+.skin-quest .beat p { font-size: 1.12rem; }
+.skin-quest .mini { background: var(--parchment); border: var(--px) solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+.skin-quest .mini.is-right { background: var(--verdigris); color: var(--parchment); }
+.skin-quest .mini.is-wrong { background: var(--seal); color: var(--parchment); text-decoration: line-through; }
+.skin-quest .mini:disabled:not(.is-right):not(.is-wrong) { opacity: 0.5; }
+.skin-quest .reveal, .skin-quest .check { border: var(--px) dashed var(--ink-soft); padding: 12px 14px; }
+.skin-quest .board { border: var(--px) solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.skin-quest .cell.light { background: var(--parchment); }
+.skin-quest .cell.dark { background: #c9ae78; }
+.skin-quest .cell.is-from { background: #e8c35a; }
+.skin-quest .cell.is-lit::after { background: var(--verdigris); border-color: var(--verdigris); }
+.skin-quest .cell.is-miss { background: var(--seal); }
+.skin-quest .board.is-live .cell:hover { outline: 2px solid var(--ink); outline-offset: -2px; }
+.skin-quest .piece.w { color: #fffaf0; text-shadow: 0 0 1px var(--ink), 1px 1px 0 var(--ink), -1px -1px 0 var(--ink), 1px -1px 0 var(--ink), -1px 1px 0 var(--ink); }
+.skin-quest .piece.b { color: var(--ink); }
+.skin-quest .board-task { font-family: 'Avara', serif; color: var(--seal); }
+.skin-quest .step-dots span { background: var(--parchment-deep); border: 2px solid var(--ink); }
+.skin-quest .step-dots span.on { background: var(--ink); }

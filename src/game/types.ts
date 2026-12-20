@@ -5,13 +5,22 @@ export interface Cited {
   cites: string[];
 }
 
+// A lesson is a run of small "beats", one idea each. Every beat cites the chunks it teaches.
+export type Beat =
+  | { kind: 'say'; text: string; cites: string[]; speaker?: string; guess?: boolean } // guess = a deliberately wrong (uncited) game-show guess, corrected next
+  | { kind: 'reveal'; prompt: string; answer: string; cites: string[]; speaker?: string } // guess first, tap to reveal
+  | { kind: 'check'; prompt: string; choices: string[]; answer: number; cites: string[]; speaker?: string } // instant, no penalty
+  // Visual beats (optional, doc-specific: the chess demo uses a board). `task` makes the player do something.
+  | { kind: 'board'; text: string; cites: string[]; speaker?: string; position: Record<string, string>; highlight?: string[];
+      task?: { type: 'find'; from: string } | { type: 'tapOne'; from: string } | { type: 'pick'; prompt: string; answer: string[] } }
+  | { kind: 'steps'; cites: string[]; speaker?: string; frames: { text: string; position: Record<string, string>; highlight?: string[] }[] };
+
 export interface Scene {
   id: string;
   npc: string;         // e.g. "Old Rook, the gatekeeper"
   concept: string;     // concept id this scene teaches
   clue: string;        // clue-card title collected at the end
-  lines: Cited[];      // dialogue, one tap per line
-  asks: { question: string; answer: Cited[] }[]; // player can interrogate the NPC (pre-generated answers)
+  beats: Beat[];
 }
 
 export interface Question {
@@ -63,8 +72,7 @@ export interface Segment {
   id: string;
   concept: string;
   title: string;
-  // speaker = host or a contestant name. guess = a deliberately wrong contestant guess (uncited), always corrected by the next cited line.
-  lines: (Cited & { speaker: string; guess?: boolean })[];
+  beats: Beat[]; // speaker = host or a contestant name
   warmup: Question;
 }
 

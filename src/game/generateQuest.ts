@@ -4,17 +4,40 @@ import { z } from 'zod';
 import { ask } from '../rag/llm';
 import { buildConceptMap, learningOrder, checkGrounding, type Concept } from '../rag/grounded';
 import type { DocIndex, Hit } from '../rag/index';
-import type { QuestPack, Town, Boss } from './types';
+import type { QuestPack, Town, Boss, Beat } from './types';
+
+type RawBeat = { kind: 'say' | 'reveal' | 'check'; text: string; answer: string; choices: string[]; correct: number; cites: string[] };
+
+// Grounding-check each beat as a claim (the line, or prompt + answer) and convert it to a Beat.
+// Returns one entry per input, in order: null where the beat failed.
+export async function groundBeats(raw: RawBeat[], hits: Hit[], speaker?: (b: RawBeat) => string | undefined): Promise<(Beat | null)[]> {
+  const claim = (b: RawBeat) => b.kind === 'say' ? b.text : b.kind === 'reveal' ? `${b.text} ${b.answer}` : `${b.text} ${b.choices[b.correct] ?? ''}`;
+  const ok = await checkGrounding(raw.map((b) => ({ text: claim(b), cites: b.cites })), hits);
+  return raw.map((b, k): Beat | null => {
+    if (!ok[k] || (b.kind === 'check' && !(b.correct >= 0 && b.correct < b.choices.length))) return null;
+    const sp = speaker?.(b);
+    if (b.kind === 'say') return { kind: 'say', text: b.text, cites: b.cites, speaker: sp };
+    if (b.kind === 'reveal') return { kind: 'reveal', prompt: b.text, answer: b.answer, cites: b.cites, speaker: sp };
+    return { kind: 'check', prompt: b.text, choices: b.choices, answer: b.correct, cites: b.cites, speaker: sp };
+  });
+}
 
 const MAX_TOWNS = 6;
-const CitedZ = z.object({ text: z.string(), cites: z.array(z.string()) });
+// Generic beats only; visual beats (like the chess board) are doc-specific and hand-authored.
+const BeatZ = z.object({
+  kind: z.enum(['say', 'reveal', 'check']),
+  text: z.string(),                 // say: the line · reveal/check: the prompt
+  answer: z.string(),               // reveal: the answer · otherwise ""
+  choices: z.array(z.string()),     // check: 2-3 options · otherwise []
+  correct: z.number(),              // check: index of the right option · otherwise 0
+  cites: z.array(z.string()),
+});
 const TownZ = z.object({
   name: z.string(),
   blurb: z.string(),
   scenes: z.array(z.object({
     npc: z.string(), concept: z.string(), clue: z.string(),
-    lines: z.array(CitedZ),
-    asks: z.array(z.object({ question: z.string(), answer: z.array(CitedZ) })),
+    beats: z.array(BeatZ),
   })),
   boss: z.object({
     name: z.string(), taunt: z.string(),
@@ -23,7 +46,9 @@ const TownZ = z.object({
 });
 
 const SYSTEM = `You write one town of a fantasy RPG that teaches a document. Use ONLY the passages given.
-- Scenes: an NPC teaches one concept in 2-4 short, playful lines; each line cites the passage IDs that support it. Add 1-2 "asks" the player can pose, answered from the passages.
+- Scenes: an NPC teaches one concept as 4-7 beats. ONE idea per beat, plain words, at most ~15 words.
+  Mix kinds: "say" (a line), "reveal" (a question the player guesses before tapping to see the answer), "check" (2-3 option quick check).
+  Put a reveal or check after every 2-3 says. Every beat cites the passage IDs that support it.
 - Boss: 3-5 multiple-choice questions, 4 choices each, one correct (answer = its index), citing supporting passage IDs. Wrong choices must be plausible but clearly contradicted or absent in the passages.
 - Never state a fact the cited passages do not support.`;
 
@@ -47,12 +72,8 @@ async function writeTown(idx: DocIndex, group: Concept[], i: number): Promise<To
   // Grounding check every line and answer; drop what fails.
   const scenes = [];
   for (const [j, s] of t.scenes.entries()) {
-    const ok = await checkGrounding(s.lines, hits);
-    const lines = s.lines.filter((_, k) => ok[k]);
-    if (!lines.length) continue;
-    const asks = [];
-    for (const a of s.asks) if ((await checkGrounding(a.answer, hits)).every(Boolean)) asks.push(a);
-    scenes.push({ ...s, id: `t${i}-s${j}`, lines, asks });
+    const beats = (await groundBeats(s.beats, hits)).filter((b): b is Beat => b !== null);
+    if (beats.length) scenes.push({ id: `t${i}-s${j}`, npc: s.npc, concept: s.concept, clue: s.clue, beats });
   }
   const valid = new Set(ids);
   const boss: Boss = {

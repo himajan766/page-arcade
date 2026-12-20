@@ -33,6 +33,7 @@ export function QuestApp({ sources, progress, setProgress, onHome }: Props) {
         town={town}
         sources={sources}
         done={progress.scenesDone}
+        onCheck={(concept, correct) => setProgress((p) => scoreAnswer(p, concept, correct))}
         onSceneDone={(id) => update({ ...progress, scenesDone: [...new Set([...progress.scenesDone, id])] })}
         onBoss={() => setScreen({ kind: 'boss', id: town.id })}
         onBack={() => setScreen({ kind: 'map' })}

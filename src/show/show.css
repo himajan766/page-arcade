@@ -57,17 +57,8 @@
 .on-air { color: var(--signal); font-family: 'Banquise', sans-serif; letter-spacing: 0.1em; margin: 18px 0 4px; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0.3; } }
 .segment h2 { font-size: clamp(2rem, 6vw, 3rem); margin-bottom: 20px; }
-.banter { display: flex; flex-direction: column; gap: 12px; }
-.bubble {
-  max-width: 82%; align-self: flex-end; background: var(--cue); color: var(--stage); padding: 12px 16px 4px;
-  border-radius: 16px 16px 4px 16px; animation: pop 260ms cubic-bezier(.3,1.6,.5,1) both;
-}
-.bubble.is-host { align-self: flex-start; background: var(--bulb); border-radius: 16px 16px 16px 4px; }
-.bubble.is-guess { background: var(--stage-2); color: var(--cue); border: 2px dashed #6b6155; }
-.bubble.is-guess .nameplate::after { content: ' · guessing'; opacity: 0.6; }
 @keyframes pop { from { transform: scale(0.85); opacity: 0; } to { transform: none; opacity: 1; } }
 .nameplate { display: block; font-family: 'Banquise', sans-serif; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }
-.bubble p, .skin-show .sourced p { margin: 0 0 8px; line-height: 1.5; font-size: 1.05rem; }
 .warmup { margin-top: 26px; }
 .tag { text-transform: uppercase; letter-spacing: 0.14em; font-size: 0.78rem; color: var(--bulb); margin: 0 0 6px; }
 
@@ -117,3 +108,26 @@
   .skin-show *, .skin-show *::before, .skin-show *::after, .skin-show .marquee { animation: none !important; transition: none !important; }
   .skin-show .clock { animation: drain linear forwards !important; } /* the clock is information, keep it */
 }
+
+/* ---------- Lessons in the show skin: host and guests as bubbles, boards on the "big screen" ---------- */
+.skin-show .beat { max-width: 86%; align-self: flex-end; background: var(--cue); color: var(--stage); padding: 12px 16px 6px; border-radius: 16px 16px 4px 16px; }
+.skin-show .beat.is-host { align-self: flex-start; background: var(--bulb); border-radius: 16px 16px 16px 4px; }
+.skin-show .beat.is-guess { background: var(--stage-2); color: var(--cue); border: 2px dashed #6b6155; }
+.skin-show .beat.is-guess .nameplate::after { content: ' · guessing'; opacity: 0.6; }
+.skin-show .beat-board, .skin-show .beat-steps { max-width: 100%; }
+.skin-show .mini { background: var(--stage); color: var(--cue); border: 0; border-radius: 999px; }
+.skin-show .mini.is-right { background: var(--cyan); color: var(--stage); }
+.skin-show .mini.is-wrong { background: var(--signal); text-decoration: line-through; }
+.skin-show .mini:disabled:not(.is-right):not(.is-wrong) { opacity: 0.45; }
+.skin-show .beat .btn.ghost { background: var(--stage); color: var(--cue); margin-top: 4px; }
+.skin-show .board { border: 6px solid var(--stage); border-radius: 6px; overflow: hidden; }
+.skin-show .cell.light { background: var(--cue); }
+.skin-show .cell.dark { background: #8a7f70; }
+.skin-show .cell.is-from { background: var(--bulb); }
+.skin-show .cell.is-lit::after { background: var(--cyan); border-color: var(--cyan); }
+.skin-show .cell.is-miss { background: var(--signal); }
+.skin-show .board.is-live .cell:hover { outline: 3px solid var(--signal); outline-offset: -3px; }
+.skin-show .piece.w { color: #fff; text-shadow: 0 0 2px #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; }
+.skin-show .piece.b { color: var(--stage); }
+.skin-show .step-dots span { background: rgba(20, 18, 16, 0.25); border-radius: 50%; }
+.skin-show .step-dots span.on { background: var(--stage); }

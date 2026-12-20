@@ -5,3 +5,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 /* Back link sits on its own row, well clear of the page heading. */
 .stage > section > .link:first-child { display: inline-block; margin-bottom: 40px; font-size: 0.9rem; }
+
+/* ---------- Shared lesson pieces (colours come from each skin's variables) ---------- */
+.beats { display: flex; flex-direction: column; gap: 14px; }
+.beat { animation: beat-in 260ms ease-out both; }
+@keyframes beat-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.beat-prompt { font-weight: 700; margin: 0 0 10px; font-size: 1.08rem; }
+.mini-choices { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.mini { padding: 8px 14px; font-size: 0.98rem; }
+
+.board-wrap { margin: 6px 0 4px; }
+.board-task { font-weight: 700; margin: 0 0 8px; }
+.board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: min(100%, 360px); aspect-ratio: 1; }
+.cell { position: relative; min-height: 0; min-width: 0; border: 0; padding: 0; display: grid; place-items: center; cursor: default; }
+.board.is-live .cell { cursor: pointer; }
+.piece { font-size: clamp(1.3rem, 5.5vw, 2rem); line-height: 1; }
+.rank, .file { position: absolute; font-size: 0.55rem; opacity: 0.6; pointer-events: none; }
+.rank { top: 2px; left: 3px; }
+.file { bottom: 1px; right: 3px; }
+.cell.is-miss { animation: miss 420ms steps(4); }
+@keyframes miss { 25%, 75% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+.cell.is-lit::after { content: ''; position: absolute; inset: 30%; border-radius: 50%; pointer-events: none; }
+.cell.is-lit:has(.piece)::after { inset: 4%; background: transparent !important; border: 3px solid; }
+.show-me { margin-top: 8px; font-size: 0.85rem; }
+.step-dots { display: flex; gap: 6px; margin: 10px 0 0; }
+.step-dots span { width: 10px; height: 10px; }
+@media (prefers-reduced-motion: reduce) { .beat, .cell { animation: none !important; } }

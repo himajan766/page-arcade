@@ -26,7 +26,7 @@ export function ShowApp({ sources, progress, setProgress, onHome }: Props) {
   if (screen.kind === 'segment') {
     const seg = pack.segments.find((s) => s.id === screen.id)!;
     return (
-      <SegmentView seg={seg} host={pack.host} sources={sources} onBack={() => setScreen({ kind: 'lobby' })}
+      <SegmentView seg={seg} host={pack.host} sources={sources} onCheck={answer} onBack={() => setScreen({ kind: 'lobby' })}
         onDone={(concept, correct) => {
           setProgress((p) => ({ ...scoreAnswer(p, concept, correct), scenesDone: [...new Set([...p.scenesDone, seg.id])] }));
           setScreen({ kind: 'lobby' });
