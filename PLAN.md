@@ -24,6 +24,8 @@ One base palette with two skins: RPG (pixel/parchment) and game show (bold, TV s
 - [x] Game show: lobby → rehearsal segments (host + 2 rivals banter, warm-up question) → live show (2 buzzer rounds vs AI rivals, 10s clock, steals, weak topics first and worth double) → final wager. Home screen picks the style; mastery shared across styles. Demo pack hand-written; `generateShow` written but not yet run live
 - [x] Demo deployed: https://page-arcade.netlify.app (manual CLI deploy, not auto-deploy from git)
 
+- [x] Lessons reworked into bite-size beats: one idea each, tap-to-reveal, quick checks, interactive chess boards (find-the-moves, step-throughs); deployed
+
 ## Open questions
 - Exact palette and fonts (explore with `impeccable`)
 - Renaming the GitHub repo to `page-arcade` (her action, or with her approval)
