@@ -11,7 +11,10 @@ export class BM25 {
   private df = new Map<string, number>();
   private avgLen: number;
 
-  constructor(texts: string[], private k1 = 1.5, private b = 0.75) {
+  private k1 = 1.5;
+  private b = 0.75;
+
+  constructor(texts: string[]) {
     this.docs = texts.map(tokenize);
     for (const d of this.docs) for (const t of new Set(d)) this.df.set(t, (this.df.get(t) ?? 0) + 1);
     this.avgLen = this.docs.reduce((n, d) => n + d.length, 0) / Math.max(this.docs.length, 1);
